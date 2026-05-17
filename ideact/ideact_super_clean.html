@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IDEACT — India SDG Hackathon Advisor</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #060a0e;
+  --s1: #0b1018;
+  --s2: #111921;
+  --s3: #19242f;
+  --bd: rgba(0,200,120,0.10);
+  --bd-h: rgba(0,200,120,0.28);
+  --p: #00c878;
+  --p-d: #009a5c;
+  --p-l: #34eca0;
+  --p-g: rgba(0,200,120,0.10);
+  --bl: #0ea5e9;
+  --bl-g: rgba(14,165,233,0.10);
+  --am: #f59e0b;
+  --am-g: rgba(245,158,11,0.10);
+  --pk: #f472b6;
+  --pk-g: rgba(244,114,182,0.10);
+  --re: #f87171;
+  --or: #fb923c;
+  --tx: #e2f0ea;
+  --tm: #6b8c78;
+  --td: #2a4035;
+  --sw: 248px;
+  --sh: 58px;
+  --r: 12px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);overflow-x:hidden;min-height:100vh;display:flex}
+
+/* ─ SCROLLBAR ─ */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--p-d);border-radius:2px}
+
+/* ─ SIDEBAR ─ */
+#sidebar{
+  width:var(--sw);min-height:100vh;background:var(--s1);
+  border-right:1px solid var(--bd);
+  display:flex;flex-direction:column;
+  position:fixed;left:0;top:0;bottom:0;z-index:50;
+  transition:width 0.3s cubic-bezier(0.4,0,0.2,1);
+  overflow:hidden;
+}
+#sidebar.collapsed{width:62px}
+#sidebar.collapsed .nav-label,#sidebar.collapsed .nav-section-label{opacity:0;width:0;overflow:hidden;white-space:nowrap}
+#sidebar.collapsed .nav-label{display:none}
+
+.sidebar-top{
+  padding:18px 14px 12px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--bd);
+  min-height:62px;
+}
+.logo{
+  font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.3rem;
+  display:flex;align-items:center;gap:8px;white-space:nowrap;
+  background:linear-gradient(135deg,var(--p-l),var(--bl));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.logo-flag{font-size:0.9rem;-webkit-text-fill-color:initial;animation:wave 2s ease infinite;display:inline-block;transform-origin:bottom}
+@keyframes wave{0%,100%{transform:rotate(0deg)}25%{transform:rotate(12deg)}75%{transform:rotate(-8deg)}}
+.logo-dot{width:7px;height:7px;background:var(--pk);border-radius:50%;animation:blink 2s infinite;flex-shrink:0;-webkit-text-fill-color:initial}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+
+.toggle-btn{
+  width:28px;height:28px;background:var(--s2);border:1px solid var(--bd);
+  border-radius:7px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  color:var(--tm);font-size:0.65rem;transition:all 0.2s;flex-shrink:0;
+}
+.toggle-btn:hover{background:var(--p-g);color:var(--p-l);border-color:var(--bd-h)}
+
+.sidebar-nav{flex:1;padding:10px 7px;overflow-y:auto;overflow-x:hidden}
+.sidebar-nav::-webkit-scrollbar{display:none}
+
+.nav-section{margin-bottom:8px}
+.nav-section-label{
+  font-size:0.68rem;font-weight:700;color:var(--tm);text-transform:uppercase;
+  letter-spacing:0.08em;padding:10px 10px 5px;font-family:'DM Sans',sans-serif;
+  white-space:nowrap;border-left:2px solid var(--p-d);margin-left:2px;
+}
+
+.nav-item{
+  display:flex;align-items:center;gap:9px;
+  padding:8px 9px;border-radius:8px;cursor:pointer;
+  transition:all 0.18s;position:relative;
+  border:1px solid transparent;white-space:nowrap;
+  margin-bottom:1px;
+}
+.nav-item:hover{background:var(--p-g);border-color:var(--bd)}
+.nav-item.active{background:linear-gradient(135deg,rgba(0,200,120,0.15),rgba(14,165,233,0.06));border-color:var(--bd-h)}
+.nav-item .icon{font-size:1rem;width:20px;text-align:center;flex-shrink:0}
+.nav-label{font-size:0.8rem;font-weight:500;color:var(--tm);transition:color 0.18s}
+.nav-item.active .nav-label,.nav-item:hover .nav-label{color:var(--tx)}
+.nav-item.active::before{
+  content:'';position:absolute;left:0;top:4px;bottom:4px;width:3px;
+  background:linear-gradient(var(--p-l),var(--bl));border-radius:0 2px 2px 0;
+}
+.nav-badge{
+  margin-left:auto;background:var(--pk);color:#000;font-size:0.58rem;font-weight:700;
+  padding:2px 5px;border-radius:100px;font-family:'JetBrains Mono',monospace;
+}
+
+.sidebar-bottom{padding:10px 7px;border-top:1px solid var(--bd)}
+.user-pill{
+  display:flex;align-items:center;gap:9px;padding:8px 9px;
+  border-radius:8px;cursor:pointer;transition:all 0.18s;
+  border:1px solid var(--bd);white-space:nowrap;
+}
+.user-pill:hover{background:var(--p-g);border-color:var(--bd-h)}
+.user-av{
+  width:30px;height:30px;border-radius:8px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--p-d),var(--bl));
+  display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;color:#fff;
+}
+.user-name{font-size:0.78rem;font-weight:600;color:var(--tx)}
+.user-role{font-size:0.65rem;color:var(--tm)}
+
+/* ─ MAIN ─ */
+#main{margin-left:var(--sw);flex:1;min-height:100vh;transition:margin-left 0.3s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column}
+#main.expanded{margin-left:62px}
+
+/* ─ TOPBAR ─ */
+#topbar{
+  height:var(--sh);background:rgba(6,10,14,0.88);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--bd);padding:0 22px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:40;
+}
+.page-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:0.95rem;color:var(--tx)}
+.page-crumb{font-size:0.68rem;color:var(--tm);margin-top:1px;font-family:'JetBrains Mono',monospace}
+.topbar-actions{display:flex;align-items:center;gap:7px}
+
+/* ─ PAGE CONTENT ─ */
+.page{display:none;flex:1;padding:26px;animation:fadeUp 0.3s ease}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─ TYPOGRAPHY ─ */
+.page-h{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.1}
+.page-sub{color:var(--tm);font-size:0.875rem;line-height:1.6;margin-top:6px}
+.section-tag{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--p-l);text-transform:uppercase;letter-spacing:0.14em;margin-bottom:4px;display:block}
+.section-h{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.25rem;line-height:1.2}
+
+/* ─ CARDS ─ */
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);transition:all 0.22s;position:relative;overflow:hidden}
+.card:hover{border-color:var(--bd-h);box-shadow:0 0 0 1px var(--bd-h),0 8px 28px rgba(0,200,120,0.07)}
+.card.interactive{cursor:pointer}
+.card.interactive:hover{transform:translateY(-2px)}
+.card-h{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:0.95rem;margin-bottom:3px}
+.card-sub{font-size:0.78rem;color:var(--tm);line-height:1.5}
+
+/* ─ BUTTONS ─ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.83rem;transition:all 0.18s;padding:8px 16px;white-space:nowrap}
+.btn:disabled{opacity:0.4;cursor:not-allowed;transform:none!important}
+.btn-p{background:linear-gradient(135deg,var(--p-d),var(--p-l));color:#000;box-shadow:0 4px 14px rgba(0,200,120,0.25)}
+.btn-p:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 22px rgba(0,200,120,0.4)}
+.btn-bl{background:linear-gradient(135deg,#0369a1,var(--bl));color:#fff;font-weight:700}
+.btn-bl:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 20px rgba(14,165,233,0.35)}
+.btn-g{background:transparent;color:var(--tm);border:1px solid var(--bd)}
+.btn-g:hover:not(:disabled){background:var(--p-g);color:var(--tx);border-color:var(--bd-h)}
+.btn-am{background:linear-gradient(135deg,#92400e,var(--am));color:#fff}
+.btn-am:hover:not(:disabled){transform:translateY(-1px)}
+.btn-sm{padding:5px 12px;font-size:0.76rem;border-radius:7px}
+.btn-xs{padding:3px 9px;font-size:0.7rem;border-radius:6px}
+.btn-full{width:100%;padding:10px 18px}
+
+/* ─ CHIPS ─ */
+.chip{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:100px;font-size:0.67rem;font-weight:600;font-family:'JetBrains Mono',monospace}
+.chip-p{background:rgba(0,200,120,0.12);color:var(--p-l);border:1px solid rgba(0,200,120,0.2)}
+.chip-bl{background:var(--bl-g);color:var(--bl);border:1px solid rgba(14,165,233,0.2)}
+.chip-am{background:var(--am-g);color:var(--am);border:1px solid rgba(245,158,11,0.2)}
+.chip-pk{background:var(--pk-g);color:var(--pk);border:1px solid rgba(244,114,182,0.2)}
+.chip-re{background:rgba(248,113,113,0.1);color:var(--re);border:1px solid rgba(248,113,113,0.2)}
+.chip-or{background:rgba(251,146,60,0.1);color:var(--or);border:1px solid rgba(251,146,60,0.2)}
+
+/* ─ GRIDS ─ */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}
+.g5{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:11px}
+
+/* ─ FORM ELEMENTS ─ */
+.fl{display:block;font-size:0.72rem;font-weight:600;color:var(--tm);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px}
+.fi,.fs,.ft{
+  width:100%;background:var(--s2);border:1px solid var(--bd);border-radius:8px;
+  padding:8px 12px;color:var(--tx);font-family:'DM Sans',sans-serif;
+  font-size:0.83rem;outline:none;transition:border-color 0.18s;
+}
+.fi:focus,.fs:focus,.ft:focus{border-color:var(--p-l);box-shadow:0 0 0 3px rgba(0,200,120,0.08)}
+.ft{resize:vertical;min-height:88px}
+.fs option{background:var(--s1)}
+.fg{margin-bottom:13px}
+
+/* ─ FILTER CHIPS ─ */
+.fc{
+  padding:5px 13px;border-radius:100px;border:1px solid var(--bd);
+  background:transparent;color:var(--tm);font-size:0.76rem;font-weight:600;
+  cursor:pointer;transition:all 0.18s;font-family:'DM Sans',sans-serif;
+}
+.fc:hover{border-color:var(--p-l);color:var(--p-l)}
+.fc.on{background:linear-gradient(135deg,var(--p-d),var(--p-l));border-color:transparent;color:#000}
+
+/* ─ PROGRESS BARS ─ */
+.pb-wrap{height:5px;background:var(--s3);border-radius:100px;overflow:hidden;margin:4px 0}
+.pb-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--p-d),var(--p-l));transition:width 1s ease}
+.pb-fill.bl{background:linear-gradient(90deg,#0369a1,var(--bl))}
+.pb-fill.am{background:linear-gradient(90deg,#92400e,var(--am))}
+
+/* ─ TABS ─ */
+.tab-bar{display:flex;gap:3px;margin-bottom:18px;background:var(--s1);padding:3px;border-radius:9px;border:1px solid var(--bd);width:fit-content}
+.tab-btn{
+  padding:6px 15px;border-radius:6px;border:none;background:transparent;
+  color:var(--tm);font-size:0.78rem;font-weight:600;cursor:pointer;
+  font-family:'DM Sans',sans-serif;transition:all 0.18s;white-space:nowrap;
+}
+.tab-btn.on{background:var(--s3);color:var(--tx);box-shadow:0 2px 7px rgba(0,0,0,0.3)}
+
+/* ─ MODAL ─ */
+.modal-ov{
+  position:fixed;inset:0;background:rgba(0,0,0,0.78);backdrop-filter:blur(14px);
+  z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;pointer-events:none;transition:opacity 0.25s;
+}
+.modal-ov.open{opacity:1;pointer-events:all}
+.modal-box{
+  background:var(--s1);border:1px solid var(--bd);border-radius:14px;
+  width:100%;max-width:560px;max-height:85vh;overflow-y:auto;
+  transform:scale(0.93) translateY(12px);transition:transform 0.25s;
+}
+.modal-ov.open .modal-box{transform:scale(1) translateY(0)}
+.modal-head{padding:18px 20px 14px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:flex-start}
+.modal-body{padding:18px 20px}
+.modal-close{
+  background:var(--s2);border:1px solid var(--bd);color:var(--tm);
+  width:26px;height:26px;border-radius:6px;cursor:pointer;font-size:0.75rem;
+  display:flex;align-items:center;justify-content:center;transition:all 0.18s;flex-shrink:0;
+}
+.modal-close:hover{background:var(--pk-g);border-color:var(--pk);color:var(--pk)}
+
+/* ─ TOAST ─ */
+.toast-wrap{position:fixed;bottom:22px;right:22px;z-index:200;display:flex;flex-direction:column;gap:7px;pointer-events:none}
+.toast{
+  background:var(--s2);border:1px solid var(--bd-h);border-radius:9px;
+  padding:10px 14px;font-size:0.8rem;color:var(--tx);
+  display:flex;align-items:center;gap:7px;min-width:200px;
+  box-shadow:0 8px 28px rgba(0,0,0,0.4);
+  animation:toastIn 0.3s ease;pointer-events:all;
+}
+@keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(0.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+.toast.out{animation:toastOut 0.2s ease forwards}
+@keyframes toastOut{to{opacity:0;transform:translateY(7px) scale(0.95)}}
+
+/* ─ LOADING ─ */
+.loader{display:flex;gap:5px;align-items:center;justify-content:center;padding:20px}
+.loader-dot{width:6px;height:6px;border-radius:50%;background:var(--p-l);animation:bounce 1.2s ease-in-out infinite}
+.loader-dot:nth-child(2){animation-delay:0.2s;background:var(--bl)}
+.loader-dot:nth-child(3){animation-delay:0.4s;background:var(--pk)}
+@keyframes bounce{0%,80%,100%{transform:scale(0.6);opacity:0.4}40%{transform:scale(1);opacity:1}}
+
+/* ─ HERO ─ */
+.hero{
+  min-height:calc(100vh - var(--sh));display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:60px 24px 40px;position:relative;overflow:hidden;
+}
+.hero-glow{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 700px 350px at 50% 35%,rgba(0,200,120,0.08) 0%,transparent 60%),
+             radial-gradient(ellipse 350px 280px at 80% 70%,rgba(14,165,233,0.05) 0%,transparent 60%),
+             radial-gradient(ellipse 280px 280px at 15% 60%,rgba(244,114,182,0.04) 0%,transparent 60%);
+}
+/* India map SVG background */
+.hero-map{position:absolute;right:-60px;bottom:-20px;opacity:0.03;width:500px;pointer-events:none}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(0,200,120,0.10);border:1px solid rgba(0,200,120,0.22);
+  border-radius:100px;padding:5px 13px;font-size:0.7rem;color:var(--p-l);
+  font-family:'JetBrains Mono',monospace;margin-bottom:22px;
+  animation:fadeUp 0.5s ease both;
+}
+.hero-title{
+  font-family:'Bricolage Grotesque',sans-serif;font-weight:800;
+  font-size:clamp(2.6rem,6.5vw,5.2rem);line-height:1.02;
+  max-width:820px;animation:fadeUp 0.5s 0.08s ease both;
+}
+.hero-title .grd{background:linear-gradient(135deg,var(--p-l),var(--bl),var(--pk));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-p{color:var(--tm);font-size:0.95rem;max-width:500px;line-height:1.7;margin-top:14px;animation:fadeUp 0.5s 0.16s ease both}
+.hero-btns{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:26px;animation:fadeUp 0.5s 0.24s ease both}
+.hero-stats{display:flex;gap:38px;justify-content:center;flex-wrap:wrap;margin-top:38px;animation:fadeUp 0.5s 0.32s ease both}
+.stat-v{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.9rem;background:linear-gradient(135deg,var(--p-l),var(--bl));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-l{font-size:0.7rem;color:var(--tm);text-transform:uppercase;letter-spacing:0.1em;margin-top:2px}
+
+/* ─ WELCOME BANNER ─ */
+.welcome-wrap{
+  background:linear-gradient(135deg,rgba(0,200,120,0.08),rgba(14,165,233,0.04));
+  border:1px solid var(--bd);border-radius:var(--r);
+  padding:20px;display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:22px;gap:16px;flex-wrap:wrap;
+}
+.welcome-h{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.4rem}
+.kpi-wrap{display:flex;gap:14px;flex-wrap:wrap}
+.kpi{background:var(--s2);border:1px solid var(--bd);border-radius:9px;padding:10px 16px;text-align:center;min-width:70px}
+.kpi-v{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.3rem}
+.kpi-l{font-size:0.65rem;color:var(--tm);text-transform:uppercase;letter-spacing:0.07em;margin-top:1px}
+
+/* ─ FEATURE CARDS ─ */
+.feat-card{padding:18px;cursor:pointer}
+.feat-icon{font-size:1.8rem;display:block;margin-bottom:10px}
+
+/* ─ DASH MODULES ─ */
+.dash-mod{padding:16px;text-align:center;cursor:pointer}
+.dash-icon{font-size:1.6rem;display:block;margin-bottom:8px}
+
+/* ─ CHAT ─ */
+.chat-wrap{display:grid;grid-template-columns:250px 1fr;gap:14px;height:calc(100vh - 108px)}
+.chat-side{display:flex;flex-direction:column;gap:7px;overflow-y:auto}
+.chat-side::-webkit-scrollbar{display:none}
+.qp-btn{
+  background:var(--s2);border:1px solid var(--bd);border-radius:8px;
+  padding:9px 12px;text-align:left;cursor:pointer;transition:all 0.18s;
+  font-family:'DM Sans',sans-serif;
+}
+.qp-btn:hover{border-color:var(--p-l);background:var(--p-g)}
+.qp-icon{font-size:0.9rem;display:block;margin-bottom:2px}
+.qp-text{font-size:0.75rem;color:var(--tm);line-height:1.4}
+.qp-btn:hover .qp-text{color:var(--tx)}
+
+.chat-main{display:flex;flex-direction:column;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden}
+.chat-head{padding:11px 14px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between}
+.chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+.chat-msgs::-webkit-scrollbar{width:2px}
+.msg{display:flex;gap:8px;animation:fadeUp 0.25s ease}
+.msg.u{flex-direction:row-reverse}
+.msg-av{width:26px;height:26px;border-radius:7px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:0.82rem;margin-top:2px}
+.msg-av.ai{background:linear-gradient(135deg,var(--p-d),var(--bl))}
+.msg-av.u{background:var(--s3);border:1px solid var(--bd)}
+.msg-bub{max-width:72%;padding:9px 12px;border-radius:9px;font-size:0.838rem;line-height:1.65}
+.msg.ai .msg-bub{background:var(--s2);border:1px solid var(--bd);border-radius:2px 9px 9px 9px;color:var(--tx)}
+.msg.u .msg-bub{background:linear-gradient(135deg,var(--p-d),var(--p-l));color:#000;font-weight:500;border-radius:9px 2px 9px 9px}
+.msg-bub strong{color:var(--bl)}
+.msg-bub h4{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;color:var(--p-l);margin-bottom:5px;font-size:0.88rem}
+.msg-bub ul,.msg-bub ol{padding-left:16px;margin:5px 0}
+.msg-bub li{margin-bottom:2px;font-size:0.83rem}
+.chat-in{
+  padding:12px;border-top:1px solid var(--bd);
+  display:flex;gap:9px;align-items:flex-end;
+  background:rgba(11,16,24,0.7);
+}
+.cin{
+  flex:1;background:var(--s2);border:1px solid var(--bd);border-radius:8px;
+  padding:8px 12px;color:var(--tx);font-family:'DM Sans',sans-serif;font-size:0.83rem;
+  outline:none;resize:none;max-height:140px;line-height:1.5;
+  transition:border-color 0.18s;
+}
+.cin:focus{border-color:var(--p-l)}
+.send-btn{
+  width:36px;height:36px;border-radius:8px;border:none;cursor:pointer;flex-shrink:0;
+  background:linear-gradient(135deg,var(--p-d),var(--p-l));color:#000;font-size:0.9rem;
+  display:flex;align-items:center;justify-content:center;transition:all 0.18s;
+}
+.send-btn:hover{transform:scale(1.06);box-shadow:0 4px 14px rgba(0,200,120,0.35)}
+.send-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none}
+
+/* ─ HACKATHON CARDS ─ */
+.hack-card{padding:16px}
+.hack-org{font-family:'JetBrains Mono',monospace;font-size:0.64rem;color:var(--p-l);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px}
+.hack-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.05rem;margin-bottom:5px}
+.hack-desc{font-size:0.8rem;color:var(--tm);line-height:1.5;margin-bottom:10px}
+.hack-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.diff{font-size:0.66rem;font-weight:700;padding:2px 7px;border-radius:100px;font-family:'JetBrains Mono',monospace;text-transform:uppercase}
+.diff-e{background:rgba(0,200,120,0.15);color:var(--p-l)}
+.diff-m{background:rgba(245,158,11,0.15);color:var(--am)}
+.diff-h{background:rgba(248,113,113,0.15);color:var(--re)}
+
+/* ─ SDG CARDS ─ */
+.sdg-card{
+  border:1px solid;border-radius:10px;padding:12px 10px;cursor:pointer;
+  transition:all 0.2s;display:flex;flex-direction:column;gap:7px;
+}
+.sdg-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.3)}
+.sdg-n{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.4rem;line-height:1}
+.sdg-ic{font-size:1.5rem}
+.sdg-nm{font-size:0.72rem;font-weight:600;color:var(--tx);line-height:1.3}
+
+/* ─ OUTPUT BOX ─ */
+.out-box{background:var(--s1);border:1px dashed rgba(0,200,120,0.15);border-radius:var(--r);min-height:300px;display:flex;align-items:center;justify-content:center}
+.out-empty{text-align:center;padding:40px 24px}
+.out-empty-icon{font-size:2.5rem;margin-bottom:12px}
+.out-empty-txt{color:var(--tm);font-size:0.83rem;line-height:1.6;max-width:260px;margin:0 auto}
+.out-sec{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--bd)}
+.out-sec:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.out-lbl{font-family:'JetBrains Mono',monospace;font-size:0.64rem;color:var(--p-l);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:5px}
+.out-title{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.3rem;line-height:1.2}
+.out-val{font-size:0.85rem;color:var(--tx);line-height:1.6}
+.out-list{padding-left:0;list-style:none}
+.out-list li{padding:2px 0;font-size:0.83rem;display:flex;gap:6px}
+.out-list li::before{content:"→";color:var(--p-l);flex-shrink:0}
+
+/* ─ ROADMAP ─ */
+.rm-row{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.rm-wk{font-family:'JetBrains Mono',monospace;font-size:0.64rem;font-weight:600;color:var(--tm);padding-top:9px;min-width:36px;text-align:right;flex-shrink:0}
+.rm-bar{
+  padding:7px 11px;border-radius:7px;font-size:0.8rem;font-weight:600;
+  border-left:3px solid;display:flex;align-items:center;justify-content:space-between;
+  font-family:'DM Sans',sans-serif;width:100%;
+}
+.rm-tasks{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.rm-task{background:var(--s3);border-radius:5px;padding:2px 8px;font-size:0.7rem;color:var(--tm)}
+
+/* ─ TEAM CARDS ─ */
+.tm-card{padding:16px}
+.tm-av{width:44px;height:44px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:10px}
+.tm-name{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:0.95rem;margin-bottom:2px}
+.tm-role{font-size:0.75rem;color:var(--p-l);margin-bottom:8px;font-family:'JetBrains Mono',monospace}
+.skill-tag{background:rgba(0,200,120,0.07);border:1px solid rgba(0,200,120,0.15);color:var(--p-l);font-size:0.68rem;padding:2px 7px;border-radius:5px;font-family:'JetBrains Mono',monospace}
+.avail-on{font-size:0.72rem;color:var(--p-l);font-family:'JetBrains Mono',monospace}
+.avail-off{font-size:0.72rem;color:var(--tm);font-family:'JetBrains Mono',monospace}
+
+/* ─ BATTLE ─ */
+.battle-grid{display:grid;grid-template-columns:1fr 60px 1fr;gap:10px;align-items:center;margin-bottom:14px}
+.vs-c{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.6rem;text-align:center;color:var(--pk);text-shadow:0 0 20px rgba(244,114,182,0.4)}
+.battle-score{font-family:'Bricolage Grotesque',sans-serif;font-size:2.2rem;font-weight:800;text-align:center}
+
+/* ─ IMPACT RINGS ─ */
+.ring-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;margin:14px 0}
+.ring-item{display:flex;flex-direction:column;align-items:center;gap:6px}
+.ring-label{font-size:0.72rem;color:var(--tm);text-align:center;font-family:'JetBrains Mono',monospace}
+.ring-val{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.1rem}
+
+/* ─ RESOURCES ─ */
+.res-card{padding:15px}
+.res-type{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--bl);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px}
+.res-name{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:0.9rem;margin-bottom:3px}
+.res-desc{font-size:0.77rem;color:var(--tm);line-height:1.5}
+
+/* ─ TOOLKIT ─ */
+.tk-card{padding:18px;text-align:center}
+.tk-icon{font-size:1.9rem;display:block;margin-bottom:8px}
+.tk-name{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:0.95rem;margin-bottom:3px}
+.tk-desc{font-size:0.75rem;color:var(--tm)}
+
+/* ─ STAGGER ANIMATION ─ */
+.stag > *{animation:fadeUp 0.4s ease both}
+.stag > *:nth-child(1){animation-delay:0.04s}.stag > *:nth-child(2){animation-delay:0.08s}
+.stag > *:nth-child(3){animation-delay:0.12s}.stag > *:nth-child(4){animation-delay:0.16s}
+.stag > *:nth-child(5){animation-delay:0.20s}.stag > *:nth-child(6){animation-delay:0.24s}
+.stag > *:nth-child(7){animation-delay:0.28s}.stag > *:nth-child(8){animation-delay:0.32s}
+.stag > *:nth-child(9){animation-delay:0.36s}.stag > *:nth-child(10){animation-delay:0.40s}
+
+/* ─ UTILS ─ */
+.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb16{margin-bottom:16px}.mb20{margin-bottom:20px}
+.gap8{gap:8px}.gap12{gap:12px}
+.flex{display:flex}.fac{align-items:center}.fjb{justify-content:space-between}.fw{flex-wrap:wrap}
+.trunc{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ─ MENTOR SECTION ─ */
+.mentor-q-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+#mentor-out{min-height:200px}
+
+@media(max-width:900px){
+  #sidebar{width:62px}
+  #sidebar .nav-label,#sidebar .nav-section-label{display:none}
+  #main{margin-left:62px}
+  .chat-wrap{grid-template-columns:1fr}
+  .chat-side{display:none}
+  .battle-grid{grid-template-columns:1fr}
+  .vs-c{display:none}
+  .g2,.g3{grid-template-columns:1fr}
+  .mentor-q-wrap{grid-template-columns:1fr}
+}
+
+/* ─ PARTICLES ─ */
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.particle{position:absolute;border-radius:50%;animation:floatUp linear infinite;opacity:0}
+@keyframes floatUp{
+  0%{transform:translateY(0) scale(1);opacity:0}
+  10%{opacity:1}
+  90%{opacity:0.3}
+  100%{transform:translateY(-100vh) scale(0.4);opacity:0}
+}
+
+/* ─ PAGE TRANSITION ─ */
+.page.active{animation:pageIn 0.35s cubic-bezier(0.4,0,0.2,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─ CARD SHINE ─ */
+.card::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(135deg,rgba(255,255,255,0.04) 0%,transparent 60%);
+  pointer-events:none;opacity:0;transition:opacity 0.3s;
+}
+.card:hover::after{opacity:1}
+
+/* ─ FEAT CARD GLOW ─ */
+.feat-card{position:relative;overflow:hidden}
+.feat-card::before{
+  content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background:radial-gradient(circle at center,rgba(0,200,120,0.06) 0%,transparent 60%);
+  opacity:0;transition:opacity 0.4s;pointer-events:none;
+}
+.feat-card:hover::before{opacity:1}
+.feat-card:hover .feat-icon{transform:scale(1.15) rotate(-5deg);display:inline-block}
+.feat-icon{transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1);display:inline-block}
+
+/* ─ NAV ITEM SLIDE ─ */
+.nav-item{transition:all 0.2s cubic-bezier(0.4,0,0.2,1)}
+.nav-item:hover{transform:translateX(3px)}
+.nav-item.active{transform:translateX(2px)}
+
+/* ─ STAT COUNTER ─ */
+.stat-v{transition:all 0.3s}
+.hero-stats > div:hover .stat-v{transform:scale(1.1);display:inline-block}
+
+/* ─ TOPBAR GLOW ─ */
+#topbar{box-shadow:0 1px 0 var(--bd)}
+.btn-p{position:relative;overflow:hidden}
+.btn-p::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent);
+  transform:translateX(-100%);transition:transform 0.5s;
+}
+.btn-p:hover::after{transform:translateX(100%)}
+
+/* ─ SDG CARD PULSE ─ */
+.sdg-card{transition:all 0.25s cubic-bezier(0.4,0,0.2,1)}
+.sdg-card:hover{transform:translateY(-4px) scale(1.03)}
+
+/* ─ HACK CARD ─ */
+.hack-card{transition:all 0.25s cubic-bezier(0.4,0,0.2,1)}
+.hack-card:hover{transform:translateY(-3px)}
+
+/* ─ SEND BUTTON PULSE ─ */
+@keyframes sendPulse{0%,100%{box-shadow:0 0 0 0 rgba(0,200,120,0.4)}50%{box-shadow:0 0 0 8px rgba(0,200,120,0)}}
+.send-btn:not(:disabled){animation:sendPulse 2.5s ease infinite}
+
+/* ─ LOGO SHIMMER ─ */
+@keyframes shimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.logo{
+  background:linear-gradient(135deg,var(--p-l),var(--bl),var(--pk),var(--p-l));
+  background-size:300% 300%;
+  animation:shimmer 4s linear infinite;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* ─ PROGRESS BAR ANIMATE ─ */
+.pb-fill{animation:pbGrow 1.2s cubic-bezier(0.4,0,0.2,1) both}
+@keyframes pbGrow{from{width:0!important}to{}}
+
+/* ─ SIDEBAR SECTION LABEL ─ */
+.nav-section-label{
+  transition:color 0.2s;
+  position:relative;
+}
+
+/* ─ CARD INTERACTIVE LIFT ─ */
+.interactive{transition:transform 0.22s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.22s,border-color 0.22s}
+.interactive:hover{transform:translateY(-4px)!important}
+
+/* ─ MODAL ANIMATE ─ */
+.modal-box{animation:modalPop 0.28s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes modalPop{from{transform:scale(0.88) translateY(20px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+
+/* ─ TOAST ENHANCED ─ */
+.toast{border-left:3px solid var(--p-l)}
+
+/* ─ TYPING INDICATOR ─ */
+@keyframes typingBounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.typing-dot{display:inline-block;animation:typingBounce 1s ease infinite}
+.typing-dot:nth-child(2){animation-delay:0.15s}
+.typing-dot:nth-child(3){animation-delay:0.3s}
+
+/* ─ SECTION TAG ANIMATE ─ */
+.section-tag{
+  position:relative;display:inline-block;
+  background:linear-gradient(90deg,var(--p-l),var(--bl));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* ─ KPI HOVER ─ */
+.kpi{transition:all 0.2s cubic-bezier(0.4,0,0.2,1)}
+.kpi:hover{transform:translateY(-2px);border-color:var(--bd-h);box-shadow:0 4px 16px rgba(0,200,120,0.1)}
+
+/* ─ RESOURCE CARD ─ */
+.res-card{transition:all 0.22s cubic-bezier(0.4,0,0.2,1)}
+.res-card:hover{transform:translateY(-3px)}
+
+/* ─ TK CARD ─ */
+.tk-card{transition:all 0.22s cubic-bezier(0.4,0,0.2,1)}
+.tk-card:hover{transform:translateY(-3px)}
+.tk-card:hover .tk-icon{transform:scale(1.2) rotate(8deg);display:inline-block}
+.tk-icon{transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1);display:inline-block}
+
+/* ─ DASH MOD HOVER ─ */
+.dash-mod{transition:all 0.22s cubic-bezier(0.4,0,0.2,1)}
+.dash-mod:hover{transform:translateY(-3px)}
+.dash-mod:hover .dash-icon{transform:scale(1.15);display:inline-block}
+.dash-icon{transition:transform 0.25s cubic-bezier(0.34,1.56,0.64,1);display:inline-block}
+
+/* ─ HERO BADGE PULSE ─ */
+.hero-badge{animation:fadeUp 0.5s ease both,badgePulse 3s ease 1s infinite}
+@keyframes badgePulse{0%,100%{box-shadow:0 0 0 0 rgba(0,200,120,0.2)}50%{box-shadow:0 0 0 8px rgba(0,200,120,0)}}
+
+/* ─ WELCOME BANNER ─ */
+.welcome-wrap{
+  animation:slideIn 0.4s cubic-bezier(0.4,0,0.2,1);
+  position:relative;overflow:hidden;
+}
+.welcome-wrap::before{
+  content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(0,200,120,0.04),transparent);
+  animation:welcomeShine 3s ease 0.5s infinite;
+}
+@keyframes welcomeShine{0%{left:-100%}100%{left:200%}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+
+<!-- ═══ SIDEBAR ═══ -->
+<nav id="sidebar">
+  <div class="sidebar-top">
+    <div class="logo"><div class="logo-dot"></div>IDEACT</div>
+    <button class="toggle-btn" onclick="toggleSidebar()" title="Toggle sidebar">◀</button>
+  </div>
+  <div class="sidebar-nav">
+    <div class="nav-section">
+      <div class="nav-section-label">Platform</div>
+      <div class="nav-item active" data-page="home" onclick="go('home')"><span class="nav-label">Home</span></div>
+      <div class="nav-item" data-page="dashboard" onclick="go('dashboard')"><span class="nav-label">Dashboard</span></div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">AI Tools</div>
+      <div class="nav-item" data-page="advisor" onclick="go('advisor')"><span class="nav-label">AI Advisor</span></div>
+      <div class="nav-item" data-page="generator" onclick="go('generator')"><span class="nav-label">Idea Generator</span></div>
+      <div class="nav-item" data-page="roadmap" onclick="go('roadmap')"><span class="nav-label">Roadmap Builder</span></div>
+      
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Explore</div>
+      <div class="nav-item" data-page="hackathons" onclick="go('hackathons')"><span class="nav-label">Hackathons</span></div>
+      <div class="nav-item" data-page="sdg" onclick="go('sdg')"><span class="nav-label">SDG Explorer</span></div>
+    </div>
+    <div class="nav-section">
+      </div>
+  </div>
+  <div class="sidebar-bottom">
+    <div class="user-pill">
+      <div class="user-av">S</div>
+      <div class="user-info">
+        <div class="user-name">Student</div>
+        <div class="user-role">India · Hackathon Builder</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ MAIN ═══ -->
+<div id="main">
+  <!-- TOPBAR -->
+  <div id="topbar">
+    <div>
+      <div class="page-title" id="topbar-title">Home</div>
+      <div class="page-crumb" id="topbar-crumb">// ideact.in</div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-g btn-sm" onclick="go('advisor')">Ask AI</button>
+      <button class="btn btn-p btn-sm" onclick="go('generator')">Generate Idea</button>
+    </div>
+  </div>
+
+  <!-- ═══ HOME ═══ -->
+  <div class="page active" id="page-home">
+    <div class="hero">
+      <div class="hero-glow"></div>
+      <svg class="hero-map" viewBox="0 0 400 450" fill="currentColor" opacity="1" xmlns="http://www.w3.org/2000/svg">
+        <path d="M200,20 L240,30 L280,50 L310,80 L330,120 L340,160 L330,200 L310,230 L290,250 L310,280 L300,320 L270,360 L240,390 L210,420 L200,430 L190,420 L170,390 L150,360 L130,320 L110,280 L90,250 L70,220 L60,180 L70,140 L90,100 L120,70 L160,40 Z" fill="var(--p)" opacity="0.5"/>
+      </svg>
+      <div class="hero-badge"><span style="width:6px;height:6px;background:var(--pk);border-radius:50%;animation:blink 1.5s infinite"></span>AI-powered · SDG-aligned · Made for India</div>
+      <h1 class="hero-title">Turn Hackathon Ideas<br>into <span class="grd">Real Solutions</span></h1>
+      <p class="hero-p">IDEACT analyzes problem statements, maps them to UN SDGs, and generates structured project roadmaps — built for India's next generation of innovators.</p>
+      <div class="hero-btns">
+        <button class="btn btn-p" onclick="go('advisor')">Try AI Advisor</button>
+        <button class="btn btn-bl" onclick="go('generator')">Generate Idea</button>
+        <button class="btn btn-g" onclick="go('hackathons')">Indian Hackathons</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-v">17</div><div class="stat-l">SDGs Mapped</div></div>
+        <div><div class="stat-v">40+</div><div class="stat-l">India Hackathons</div></div>
+        <div><div class="stat-v">SIH</div><div class="stat-l">AI Ready</div></div>
+        <div><div class="stat-v">∞</div><div class="stat-l">Ideas</div></div>
+      </div>
+    </div>
+    <div style="padding:0 26px 40px;">
+      <div style="margin-bottom:18px;"><span class="section-tag">What You Can Do</span><div class="section-h">Everything in one platform</div></div>
+      <div class="g3 stag" id="feat-grid"></div>
+    </div>
+  </div>
+
+  <!-- ═══ DASHBOARD ═══ -->
+  <div class="page" id="page-dashboard">
+    <div class="welcome-wrap">
+      <div>
+        <div class="welcome-h">Welcome back</div>
+        <div style="color:var(--tm);font-size:0.85rem;margin-top:3px">Your AI-powered hackathon command center. What are we building today?</div>
+      </div>
+      <div class="kpi-wrap">
+        <div class="kpi"><div class="kpi-v" style="color:var(--pk)">5</div><div class="kpi-l">Day Streak</div></div>
+        <div class="kpi"><div class="kpi-v" style="color:var(--p-l)">3</div><div class="kpi-l">Ideas Made</div></div>
+        <div class="kpi"><div class="kpi-v" style="color:var(--bl)">17</div><div class="kpi-l">SDGs</div></div>
+      </div>
+    </div>
+    <div style="margin-bottom:18px;"><span class="section-tag">Your Modules</span><div class="section-h">Toolkit</div></div>
+    <div class="g4 stag" id="dash-grid"></div>
+    <div style="margin-top:26px;margin-bottom:14px;"><span class="section-tag">Trending in India This Week</span><div class="section-h">Hot SDGs</div></div>
+    <div class="g3 stag">
+      ' +
+    '<div class="card-sub">' + m.desc + '</div>' +
+    '</div>'
+  ).join('');
+}
+
+// ══════════════════════════════════════════
+// AI CHAT ADVISOR
+// ══════════════════════════════════════════
+const CHAT_HIST = [];
+const QPS = [
+  {icon:"🌾",text:"Analyze: Rural farmers in UP can't access real-time mandi prices or weather forecasts, causing 35% crop loss. Suggest SDG-aligned projects for SIH 2024.",full:true},
+  {icon:"🏥",text:"What SDGs does rural telemedicine in India align to? Build a 48-hour MVP plan for a platform connecting ASHA workers to doctors.",full:true},
+  {icon:"💧",text:"Generate a complete project idea for smart water quality monitoring for Jal Jeevan Mission — include SDGs, tech stack and execution plan.",full:true},
+  {icon:"📚",text:"I want to build EdTech for government school students with no internet. SDGs + offline tech stack + 48hr MVP?",full:true},
+  {icon:"⚡",text:"What is the 4-week roadmap for building a solar energy management app for rural microgrids in Rajasthan?",full:true},
+  {icon:"🆚",text:"Compare: (1) AI-based UPI fraud detection vs (2) Blockchain land records for India. Which wins for a 24h hackathon?",full:true},
+];
+
+const CHAT_SYS = `You are IDEACT — an expert AI hackathon advisor for Indian university students focused on SDG-aligned projects.
+
+You specialize in India's development challenges: agriculture, rural healthcare, education, water, women safety, smart cities, clean energy and governance.
+
+When analyzing problem statements: extract domain, key challenges, and map to relevant UN SDGs (mention SDG number + name + brief India-specific reason).
+
+When generating project ideas, structure as:
+📌 PROJECT TITLE
+🎯 Problem being solved (India-specific context)
+💡 Solution approach
+🛠️ Tech Stack: Frontend | Backend | AI/ML | Database
+✨ Key Features (5 bullet points)
+🌍 SDG Alignment (list with India-specific reasons)
+⚡ MVP Plan for hackathon
+🇮🇳 India Relevance: Government schemes, state programs, or national missions this aligns with
+
+Be encouraging, specific, practical and India-focused. Reference relevant government schemes (SIH, PMKSY, Jal Jeevan, PMGSY, etc.). Keep responses structured with clear sections. Use → for bullet lists. Add Hindi terms where appropriate to feel more relatable.`;
+
+function initAdvisor() {
+  const side = document.getElementById('chat-side');
+  side.innerHTML = '<div style="font-size:0.68rem;font-weight:600;color:var(--td);text-transform:uppercase;letter-spacing:0.12em;padding:4px;font-family:\'JetBrains Mono\',monospace;margin-bottom:4px">// Quick Prompts</div>' +
+    QPS.map(q =>
+      '<button class="qp-btn" onclick="sendQuick(\'' + encodeURIComponent(q.text) + '\')">' +
+      '<span class="qp-icon">' + q.icon + '</span>' +
+      '<div class="qp-text">' + q.text.slice(0,80) + '...</div>' +
+      '</button>'
+    ).join('');
+}
+
+function sendQuick(encoded) {
+  const text = decodeURIComponent(encoded);
+  document.getElementById('cin').value = text;
+  sendMsg();
+}
+
+function resizeTA(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 140) + 'px';
+}
+
+function chatKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); }
+}
+
+function clearChat() {
+  CHAT_HIST.length = 0;
+  const msgs = document.getElementById('chat-msgs');
+  msgs.innerHTML = '<div class="msg ai"><div class="msg-av ai">🤖</div><div class="msg-bub"><h4>Chat cleared 🔄</h4><p>Start a new conversation! Paste a problem statement or ask me anything about your hackathon project.</p></div></div>';
+}
+
+function addMsg(role, html) {
+  const msgs = document.getElementById('chat-msgs');
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  div.innerHTML = (role==='ai' ?
+    '<div class="msg-av ai">🤖</div><div class="msg-bub">' + html + '</div>' :
+    '<div class="msg-av u">👤</div><div class="msg-bub">' + html + '</div>');
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+async function sendMsg() {
+  const ta = document.getElementById('cin');
+  const btn = document.getElementById('send-btn');
+  const text = ta.value.trim();
+  if (!text) return;
+  ta.value = '';
+  ta.style.height = 'auto';
+  btn.disabled = true;
+
+  addMsg('u', text.replace(/</g,'&lt;'));
+  CHAT_HIST.push({role:'user',content:text});
+
+  addMsg('ai', '<div class="loader"><div class="loader-dot"></div><div class="loader-dot"></div><div class="loader-dot"></div></div>');
+
+  try {
+    const resp = await callAI([...CHAT_HIST], CHAT_SYS, 1000);
+    CHAT_HIST.push({role:'assistant',content:resp});
+    const fmt = resp
+      .replace(/</g,'&lt;')
+      .replace(/📌|🎯|💡|🛠️|✨|🌍|⚡|🇮🇳|🏥|🌾|📚|💧|🔌|📊|⚔️/g, m => '<span style="font-style:normal">' + m + '</span>')
+      .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+      .replace(/^#{1,3} (.+)$/gm,'<h4>$1</h4>')
+      .replace(/^→ (.+)$/gm,'<div style="padding:1px 0;font-size:0.82rem">→ $1</div>')
+      .replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>');
+
+    const msgs = document.getElementById('chat-msgs');
+    msgs.lastChild.querySelector('.msg-bub').innerHTML = fmt;
+    msgs.scrollTop = msgs.scrollHeight;
+  } catch(e) {
+    const msgs = document.getElementById('chat-msgs');
+    msgs.lastChild.querySelector('.msg-bub').innerHTML = 'Something went wrong. Please try again.';
+  }
+  btn.disabled = false;
+}
+
+// ══════════════════════════════════════════
+// HACKATHONS
+// ══════════════════════════════════════════
+const HACK_TAGS = ['all','ai','gov','social','health','water','clean','cyber','edu','fintech'];
+let hackFilter = 'all';
+
+function initHacks() {
+  document.getElementById('hack-filters').innerHTML = HACK_TAGS.map(t =>
+    '<button class="fc ' + (t==='all'?'on':'') + '" onclick="setHackFilter(\'' + t + '\',this)">' +
+    (t==='all'?'All India':t.charAt(0).toUpperCase()+t.slice(1)) + '</button>'
+  ).join('');
+  renderHacks();
+}
+
+function setHackFilter(f, btn) {
+  hackFilter = f;
+  document.querySelectorAll('#hack-filters .fc').forEach(c => c.classList.remove('on'));
+  btn.classList.add('on');
+  renderHacks();
+}
+
+function renderHacks() {
+  const list = hackFilter === 'all' ? HACKS : HACKS.filter(h => h.tags.includes(hackFilter));
+  const diffCls = {easy:'diff-e',medium:'diff-m',hard:'diff-h'};
+  document.getElementById('hack-grid').innerHTML = list.length ? list.map((h,i) =>
+    '<div class="card hack-card interactive" onclick="openHack(' + HACKS.indexOf(h) + ')">' +
+    '<div class="hack-org">' + h.org + '</div>' +
+    '<div class="hack-title">' + h.title + '</div>' +
+    '<div class="hack-desc">' + h.theme.slice(0,100) + '...</div>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px">' +
+    h.sdgs.map(id => { const s=SDGS.find(x=>x.id===id); return s ? '<span style="background:' + s.c + '20;color:' + s.c + ';border-radius:100px;padding:2px 7px;font-size:0.65rem;font-family:\'JetBrains Mono\',monospace">SDG '+id+'</span>' : ''; }).join('') +
+    '</div><div class="hack-meta"><span style="font-size:0.76rem;color:var(--am)">' + h.prize + '</span><span style="font-size:0.76rem;color:var(--tm)">' + h.deadline + '</span><span class="diff ' + diffCls[h.diff] + '">' + h.diff + '</span></div>' +
+    '</div>'
+  ).join('') : '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--tm)">No hackathons found for this filter.</div>';
+}
+
+function openHack(idx) {
+  const h = HACKS[idx];
+  document.getElementById('hack-modal-title').innerHTML =
+    '<div><div style="font-size:0.68rem;color:var(--tm);font-family:\'JetBrains Mono\',monospace;margin-bottom:3px">' + h.org + '</div>' +
+    '<div style="font-family:\'Bricolage Grotesque\',sans-serif;font-weight:800;font-size:1.15rem">' + h.title + '</div></div>';
+  document.getElementById('hack-modal-body').innerHTML =
+    '<p style="color:var(--tm);font-size:0.85rem;margin-bottom:14px;line-height:1.6">' + h.theme + '</p>' +
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px">' +
+    '<div style="background:var(--s2);border-radius:8px;padding:11px"><div style="font-size:0.65rem;color:var(--tm);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:2px">Prize Pool</div><div style="font-family:\'Bricolage Grotesque\',sans-serif;font-weight:700;color:var(--p-l)">' + h.prize + '</div></div>' +
+    '<div style="background:var(--s2);border-radius:8px;padding:11px"><div style="font-size:0.65rem;color:var(--tm);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:2px">Deadline</div><div style="font-family:\'Bricolage Grotesque\',sans-serif;font-weight:700">' + h.deadline + '</div></div>' +
+    '</div><div style="margin-bottom:13px"><div style="font-family:\'JetBrains Mono\',monospace;font-size:0.65rem;color:var(--bl);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:5px">SDG Alignment</div>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:5px">' + h.sdgs.map(id => { const s=SDGS.find(x=>x.id===id); return s ? '<span style="background:' + s.c + '20;color:' + s.c + ';border-radius:100px;padding:3px 11px;font-size:0.73rem">' + s.em + ' SDG ' + id + ': ' + s.n + '</span>' : ''; }).join('') + '</div></div>' +
+    '<div style="margin-bottom:16px"><div style="font-family:\'JetBrains Mono\',monospace;font-size:0.65rem;color:var(--bl);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:7px">Recommended Project Ideas</div>' +
+    h.ideas.map(idea => '<div style="background:rgba(0,200,120,0.05);border:1px solid rgba(0,200,120,0.13);border-radius:7px;padding:8px 12px;margin-bottom:5px;font-size:0.83rem">→ ' + idea + '</div>').join('') + '</div>' +
+    '<button class="btn btn-p btn-full" onclick="closeModal(\'hack-modal\');go(\'advisor\');setTimeout(()=>{document.getElementById(\'cin\').value=\'Generate a complete project idea for the ' + h.title.replace(/'/g,"\\'") + ' hackathon. Include SDG mapping, India-specific features, tech stack and a 48-hour execution plan.\';},300)">🤖 Get AI Project Ideas →</button>';
+  openModal('hack-modal');
+}
+
+// ══════════════════════════════════════════
+// SDG EXPLORER
+// ══════════════════════════════════════════
+function initSDG() {
+  document.getElementById('sdg-grid').innerHTML = SDGS.map(s =>
+    '<div class="sdg-card" style="background:' + s.c + '18;border-color:' + s.c + '40" onclick="openSDG(' + s.id + ')">' +
+    '<div class="sdg-n" style="color:' + s.c + '">' + s.id + '</div>' +
+    '<div><div class="sdg-ic">' + s.em + '</div><div class="sdg-nm">' + s.n + '</div></div>' +
+    '</div>'
+  ).join('');
+}
+
+function openSDG(id) {
+  const s = SDGS.find(x => x.id === id);
+  document.getElementById('sdg-modal-title').innerHTML =
+    '<div><div style="font-size:1.8rem;margin-bottom:3px">' + s.em + '</div>' +
+    '<div style="font-family:\'JetBrains Mono\',monospace;font-size:0.65rem;color:' + s.c + ';text-transform:uppercase;letter-spacing:0.1em">SDG ' + s.id + ' · India</div>' +
+    '<div style="font-family:\'Bricolage Grotesque\',sans-serif;font-weight:800;font-size:1.2rem;margin-top:3px">' + s.n + '</div></div>';
+  document.getElementById('sdg-modal-body').innerHTML =
+    '<p style="color:var(--tm);font-size:0.85rem;line-height:1.6;margin-bottom:14px">' + s.desc + '</p>' +
+    '<div style="margin-bottom:13px"><div style="font-family:\'JetBrains Mono\',monospace;font-size:0.65rem;color:' + s.c + ';text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px">Real Problems in India</div>' +
+    s.probs.map(p => '<div style="display:flex;gap:6px;padding:3px 0;font-size:0.83rem"><span style="color:' + s.c + ';flex-shrink:0">→</span>' + p + '</div>').join('') + '</div>' +
+    '<div style="margin-bottom:13px"><div style="font-family:\'JetBrains Mono\',monospace;font-size:0.65rem;color:' + s.c + ';text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px">💡 Example Projects</div>' +
+    s.projs.map(p => '<div style="background:rgba(255,255,255,0.02);border:1px solid var(--bd);border-radius:7px;padding:7px 11px;margin-bottom:4px;font-size:0.83rem">' + p + '</div>').join('') + '</div>' +
+    '<div style="margin-bottom:16px"><div style="font-family:\'JetBrains Mono\',monospace;font-size:0.65rem;color:' + s.c + ';text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px">Related Hackathons</div>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:4px">' + s.hacks.map(h => '<span style="background:' + s.c + '15;border:1px solid ' + s.c + '35;color:' + s.c + ';border-radius:100px;padding:3px 11px;font-size:0.7rem;font-family:\'JetBrains Mono\',monospace">' + h + '</span>').join('') + '</div></div>' +
+    '<button class="btn btn-p btn-full" onclick="closeModal(\'sdg-modal\');go(\'advisor\');setTimeout(()=>{document.getElementById(\'cin\').value=\'I want to build a hackathon project for SDG ' + s.id + ' (' + s.n + ') focused on India. Suggest 3 innovative project ideas with India-specific features, tech stacks and implementation approaches.\';},300)">🤖 Get AI Ideas for SDG ' + s.id + ' →</button>';
+  openModal('sdg-modal');
+}
+
+// ══════════════════════════════════════════
+// IDEA GENERATOR
+// ══════════════════════════════════════════
+async function genIdea() {
+  const domain = document.getElementById('gen-domain').value;
+  const theme = document.getElementById('gen-theme').value.trim();
+  const tech = document.getElementById('gen-tech').value.trim();
+  const dur = document.getElementById('gen-dur').value;
+  const team = document.getElementById('gen-team').value;
+  if (!theme) { toast('Enter a hackathon theme or problem statement', 'error'); return; }
+
+  const out = document.getElementById('gen-out');
+  out.innerHTML = '<div style="padding:40px">' + loader('Generating India-context project idea...') + '</div>';
+
+  const prompt = `Generate a complete structured hackathon project idea for India.
+Domain: ${domain||'General'}\nTheme/Problem: ${theme}\nTech Preference: ${tech||'Standard web/ML stack'}\nDuration: ${dur}\nTeam: ${team}
+
+India-specific context: Consider government schemes like SIH, PM-KISAN, Jal Jeevan Mission, PMGSY, Digital India etc.
+
+Return ONLY a valid JSON object (no markdown, no extra text):
+{"title":"Project Name","tagline":"One-line pitch","problem":"India-specific problem in 1-2 sentences","solution":"Solution approach in 2-3 sentences","sdgs":[{"id":13,"name":"Climate Action","reason":"Brief India-specific reason"}],"features":["Feature 1","Feature 2","Feature 3","Feature 4","Feature 5"],"techStack":{"frontend":"...","backend":"...","ai_ml":"...","database":"..."},"govtSchemes":["Relevant Indian govt scheme"],"datasets":["Indian dataset name - description"],"mvpPlan":["Step 1: ...","Step 2: ...","Step 3: ...","Step 4: ..."],"feasibility":82,"innovation":78}`;
+
+  try {
+    const data = await callAIJSON([{role:'user',content:prompt}]);
+    renderGenIdea(data);
+  } catch(e) {
+    out.innerHTML = '<div class="out-box"><div class="out-empty"><div class="out-empty-icon">⚠️</div><div class="out-empty-txt">Could not generate. Please try again.</div></div></div>';
+  }
+}
+
+function renderGenIdea(d) {
+  const sdgChips = (d.sdgs||[]).map(s => {
+    const found = SDGS.find(x => x.id === s.id);
+    const c = found ? found.c : '#00c878';
+    return '<span style="background:' + c + '20;color:' + c + ';border-radius:100px;padding:3px 9px;font-size:0.68rem;font-family:\'JetBrains Mono\',monospace">SDG ' + s.id + ': ' + s.name + '</span>';
+  }).join('');
+  const tsRows = d.techStack ? Object.entries(d.techStack).map(([k,v]) =>
+    '<div style="background:var(--s3);border-radius:7px;padding:7px 10px"><div style="font-size:0.63rem;color:var(--tm);text-transform:uppercase;letter-spacing:0.06em">' + k.replace('_',' ') + '</div><div style="font-size:0.8rem;font-weight:600">' + v + '</div></div>'
+  ).join('') : '';
+
+  document.getElementById('gen-out').innerHTML =
+    '<div style="padding:18px;animation:fadeUp 0.4s ease">' +
+    '<div class="out-sec"><div class="out-lbl">Project Title</div><div class="out-title">' + (d.title||'') + '</div><div style="color:var(--tm);font-size:0.78rem;margin-top:3px">' + (d.tagline||'') + '</div></div>' +
+    '<div class="out-sec"><div class="out-lbl">Problem</div><div class="out-val">' + (d.problem||'') + '</div></div>' +
+    '<div class="out-sec"><div class="out-lbl">Solution</div><div class="out-val">' + (d.solution||'') + '</div></div>' +
+    (d.sdgs?.length ? '<div class="out-sec"><div class="out-lbl">SDG Alignment</div><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">' + sdgChips + '</div></div>' : '') +
+    (d.features?.length ? '<div class="out-sec"><div class="out-lbl">Key Features</div><ul class="out-list">' + d.features.map(f=>'<li>'+f+'</li>').join('') + '</ul></div>' : '') +
+    (d.techStack ? '<div class="out-sec"><div class="out-lbl">Tech Stack</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px">' + tsRows + '</div></div>' : '') +
+    (d.govtSchemes?.length ? '<div class="out-sec"><div class="out-lbl">Govt. Schemes Alignment</div><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">' + d.govtSchemes.map(s=>'<span class="chip chip-am">'+s+'</span>').join('') + '</div></div>' : '') +
+    (d.mvpPlan?.length ? '<div class="out-sec"><div class="out-lbl">MVP Execution Plan</div>' + d.mvpPlan.map((s,i)=>'<div style="display:flex;gap:7px;padding:3px 0;font-size:0.82rem"><span style="color:var(--p-l);font-family:\'JetBrains Mono\',monospace;font-size:0.66rem;flex-shrink:0;padding-top:2px;min-width:18px">' + String(i+1).padStart(2,'0') + '</span><span>' + s + '</span></div>').join('') + '</div>' : '') +
+    '<div style="display:flex;gap:7px;margin-top:4px">' +
+    '<button class="btn btn-p" style="flex:1;font-size:0.78rem" onclick="sendToAdvisor(\'' + (d.title||'').replace(/\'/g,"\\'") + '\')">💬 Discuss with AI</button>' +
+    '<button class="btn btn-g" style="flex:1;font-size:0.78rem" onclick="go(\'roadmap\');setTimeout(()=>{document.getElementById(\'rm-proj\').value=\'' + (d.title||'').replace(/\'/g,"\\'") + '\';},200)">📅 Build Roadmap</button>' +
+    '</div></div>';
+}
+
+function sendToAdvisor(title) {
+  go('advisor');
+  setTimeout(() => { document.getElementById('cin').value = 'Dive deeper into "' + title + '". What are the top 3 technical challenges and how do I solve them in an Indian hackathon setting? Also suggest which Indian government APIs or datasets I should use.'; }, 300);
+}
+
+// ══════════════════════════════════════════
+// ROADMAP BUILDER
+// ══════════════════════════════════════════
+async function genRoadmap() {
+  const proj = document.getElementById('rm-proj').value.trim();
+  const tech = document.getElementById('rm-tech').value.trim();
+  const dur = document.getElementById('rm-dur').value;
+  const team = document.getElementById('rm-team').value;
+  if (!proj) { toast('Please enter your project title', 'error'); return; }
+
+  const out = document.getElementById('rm-out');
+  out.innerHTML = '<div class="card" style="padding:40px">' + loader('Building your roadmap...') + '</div>';
+
+  const prompt = `Create a detailed execution roadmap for an Indian hackathon project:
+Project: ${proj}\nTech: ${tech||'Standard stack'}\nDuration: ${dur}\nTeam: ${team}
+
+Return ONLY valid JSON (no markdown):
+{"weeks":[{"week":1,"title":"Week title","tasks":["Task 1","Task 2","Task 3"],"milestone":"Key deliverable"}]}`;
+
+  try {
+    const data = await callAIJSON([{role:'user',content:prompt}]);
+    renderRoadmap(data.weeks || []);
+  } catch(e) {
+    out.innerHTML = '<div class="out-box"><div class="out-empty"><div class="out-empty-icon">⚠️</div><div class="out-empty-txt">Could not generate roadmap. Try again.</div></div></div>';
+  }
+}
+
+function renderRoadmap(weeks) {
+  document.getElementById('rm-out').innerHTML =
+    '<div class="card" style="padding:18px;animation:fadeUp 0.4s ease">' +
+    '<div style="font-family:\'Bricolage Grotesque\',sans-serif;font-weight:800;font-size:1.05rem;margin-bottom:14px;color:var(--p-l)">📅 Execution Roadmap</div>' +
+    weeks.map((w,i) => {
+      const c = WEEK_COLS[i % WEEK_COLS.length];
+      return '<div class="rm-row"><div class="rm-wk">WK ' + w.week + '</div><div style="flex:1"><div class="rm-bar" style="background:' + c + '15;border-left-color:' + c + ';color:' + c + '">' + w.title + (w.milestone ? '<span style="margin-left:auto;font-size:0.65rem;opacity:0.7;font-family:\'JetBrains Mono\',monospace">' + w.milestone + '</span>' : '') + '</div><div class="rm-tasks">' + (w.tasks||[]).map(t=>'<span class="rm-task">'+t+'</span>').join('') + '</div></div></div>';
+    }).join('') + '</div>';
+}
+
+// ══════════════════════════════════════════
+// 
+// ══════════════════════════════════════════
+async function score() {
+  const proj = document.getElementById('imp-proj').value.trim();
+  const desc = document.getElementById('imp-desc').value.trim();
+  const sdg = document.getElementById('imp-sdg').value.trim();
+  if (!proj || !desc) { toast('Enter your project title and description', 'error'); return; }
+
+  const out = document.getElementById('imp-out');
+  out.innerHTML = '<div class="out-box" style="min-height:200px"><div class="loader"><div class="loader-dot"></div><div class="loader-dot"></div><div class="loader-dot"></div></div><div style="text-align:center;font-size:0.8rem;color:var(--tm)">Scoring your impact...</div></div>';
+
+  const prompt = `Score this hackathon project for an Indian context:
+Project: ${proj}\nDescription: ${desc}\n${sdg ? 'Target SDGs: '+sdg : ''}
+
+Return ONLY valid JSON (no markdown):
+{"sdg":85,"socialRelevance":78,"feasibility":82,"innovation":76,"scalability":80,"overallScore":80,"summary":"2 sentence overall assessment for India context","strengths":["Strength 1","Strength 2","Strength 3"],"improvements":["Area to improve 1","Area to improve 2"]}`;
+
+  try {
+    const s = await callAIJSON([{role:'user',content:prompt}]);
+    render(s);
+  } catch(e) {
+    out.innerHTML = '<div class="out-box"><div class="out-empty"><div class="out-empty-icon">⚠️</div><div class="out-empty-txt">Scoring failed. Please try again.</div></div></div>';
+  }
+}
+
+function render(s) {
+  const metrics = [
+    {k:'sdg',l:'SDG ',c:'#00c878'},
+    {k:'socialRelevance',l:'Social Relevance',c:'#0ea5e9'},
+    {k:'feasibility',l:'Feasibility',c:'#f59e0b'},
+    {k:'innovation',l:'Innovation',c:'#f472b6'},
+    {k:'scalability',l:'Scalability',c:'#34eca0'},
+  ];
+  const circ = 188.5;
+
+  const rings = metrics.map(m => {
+    const val = s[m.k] || 0;
+    const offset = circ - (val / 100) * circ;
+    return `<div class="ring-item">
+      <svg width="70" height="70" viewBox="0 0 70 70">
+        <circle cx="35" cy="35" r="30" fill="none" stroke="${m.c}18" stroke-width="7"/>
+        <circle cx="35" cy="35" r="30" fill="none" stroke="${m.c}" stroke-width="7"
+          stroke-dasharray="${circ}" stroke-dashoffset="${circ}"
+          stroke-linecap="round" transform="rotate(-90 35 35)"
+          class="ring-fi" style="transition:stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1);stroke-dashoffset:${offset}"/>
+        <text x="35" y="39" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="13" fill="${m.c}">${val}</text>
+      </svg>
+      <div class="ring-label">${m.l}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('imp-out').innerHTML =
+    '<div class="card" style="padding:18px;animation:fadeUp 0.4s ease">' +
+    '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">' +
+    '<div style="font-family:\'Bricolage Grotesque\',sans-serif;font-weight:800;font-size:1.05rem;color:var(--p-l)">🎯  Score</div>' +
+    '<div style="font-family:\'Bricolage Grotesque\',sans-serif;font-weight:800;font-size:2rem;color:var(--p-l)">' + (s.overallScore||0) + '<span style="font-size:1rem;color:var(--tm)">/100</span></div>' +
+    '</div>' +
+    '<div class="ring-wrap">' + rings + '</div>' +
+    '<div style="background:var(--s2);border-radius:8px;padding:12px;margin-bottom:12px;font-size:0.83rem;line-height:1.6;color:var(--tm)">' + (s.summary||'') + '</div>' +
+    (s.strengths?.length ? '<div style="margin-bottom:10px"><div style="font-family:\'JetBrains Mono\',monospace;font-size:0.65rem;color:var(--p-l);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px">Strengths</div>' + s.strengths.map(x=>'<div style="padding:2px 0;font-size:0.82rem;display:flex;gap:6px"><span style="color:var(--p-l)">✓</span>'+x+'</div>').join('') + '</div>' : '') +
+    (s.improvements?.length ? '<div><div style="font-family:\'JetBrains Mono\',monospace;font-size:0.65rem;color:var(--am);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px">Areas to Improve</div>' + s.improvements.map(x=>'<div style="padding:2px 0;font-size:0.82rem;display:flex;gap:6px"><span style="color:var(--am)">→</span>'+x+'</div>').join('') + '</div>' : '') +
+    '</div>';
+}
+
+// ══════════════════════════════════════════
+// TOOLS — TABS
+// ══════════════════════════════════════════
+function switchTab(tab, btn) {
+  ['battle','mentor'].forEach(t => document.getElementById('tab-' + t).style.display = t === tab ? 'block' : 'none');
+  document.querySelectorAll('#tools-tabs .tab-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+// ══════════════════════════════════════════
+// 
+// ══════════════════════════════════════════
+async function run() {
+  const a = document.getElementById('battle-a').value.trim();
+  const b = document.getElementById('battle-b').value.trim();
+  if (!a || !b) { toast('Enter both ideas to start the battle!', 'error'); return; }
+
+  const out = document.getElementById('battle-out');
+  out.innerHTML = '<div class="card" style="padding:40px">' + loader('AI is evaluating both ideas for India...') + '</div>';
+
+  const prompt = `Compare these two hackathon project ideas for India:\n\nIdea A: ${a}\n\nIdea B: ${b}\n\nScore each (0-100) for India context and pick a winner. Return ONLY valid JSON:\n{"winner":"A","winnerReason":"One sentence reason for Indian hackathon","ideaA":{"feasibility":80,"innovation":75,"sdg":85,"hackathonFit":70,"summary":"2 sentence analysis for India context"},"ideaB":{"feasibility":70,"innovation":88,"sdg":65,"hackathonFit":80,"summary":"2 sentence analysis for India context"}}`;
+
+  try {
+    const r = await callAIJSON([{role:'user',content:prompt}]);
+    render(r);
+  } catch(e) {
+    out.innerHTML = '<div class="card" style="padding:18px;color:var(--tm);text-align:center">⚠️  failed. Please try again.</div>';
+  }
+}
+
+function render(r) {
+  const metrics = [{k:'feasibility',l:'Feasibility'},{k:'innovation',l:'Innovation'},{k:'sdg',l:'SDG '},{k:'hackathonFit',l:'Hackathon Fit'}];
+  document.getElementById('battle-out').innerHTML =
+    '<div class="card" style="padding:18px;animation:fadeUp 0.4s ease">' +
+    '<div style="text-align:center;padding:14px 0 18px">'  + '<div style="font-family:\'Bricolage Grotesque\',sans-serif;font-weight:800;font-size:1.3rem;color:var(--p-l)">Idea ' + r.winner + ' Wins!</div><div style="font-size:0.83rem;color:var(--tm);margin-top:3px">' + (r.winnerReason||'') + '</div></div>' +
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">' +
+    ['A','B'].map(side => {
+      const idea = r['idea' + side];
+      const win = r.winner === side;
+      return '<div style="background:var(--s2);border:1px solid ' + (win?'var(--p)':'var(--bd)') + ';border-radius:9px;padding:13px">' +
+        '<div style="font-family:\'Bricolage Grotesque\',sans-serif;font-weight:700;margin-bottom:10px;color:' + (win?'var(--p-l)':'var(--tx)') + '">Idea ' + side + (win?' ✓':'') + '</div>' +
+        metrics.map(m => '<div style="margin-bottom:6px"><div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--tm);margin-bottom:2px"><span>' + m.l + '</span><span style="color:var(--tx);font-weight:600">' + (idea[m.k]||0) + '</span></div><div class="pb-wrap"><div class="pb-fill" style="width:' + (idea[m.k]||0) + '%;background:' + (win?'linear-gradient(90deg,var(--p-d),var(--p-l))':'linear-gradient(90deg,#374151,#6b7280)') + '"></div></div></div>').join('') +
+        '<div style="font-size:0.8rem;color:var(--tm);line-height:1.5;margin-top:9px;border-top:1px solid var(--bd);padding-top:8px">' + (idea.summary||'') + '</div></div>';
+    }).join('') + '</div></div>';
+}
+
+// ══════════════════════════════════════════
+// AI MENTOR
+// ══════════════════════════════════════════
+async function getMentor() {
+  const proj = document.getElementById('mentor-proj').value.trim();
+  const type = document.getElementById('mentor-type').value;
+  if (!proj) { toast('Describe your project first!', 'error'); return; }
+
+  const out = document.getElementById('mentor-out');
+  out.innerHTML = '<div class="out-box" style="min-height:200px">' + loader('Your mentor is thinking...') + '</div>';
+
+  const sys = `You are an expert Indian hackathon mentor with experience mentoring students at IIT, NIT and BITS hackathons, as well as national competitions like Smart India Hackathon. 
+You give practical, encouraging, specific advice. You know Indian tech ecosystem, govt APIs (API Setu, Bhashini), Indian datasets and what judges at Indian hackathons look for.
+Keep advice structured, actionable and India-specific.`;
+
+  const prompt = `My hackathon project: ${proj}\n\nI need help with: ${type}\n\nGive me specific, practical mentor advice for this Indian hackathon project. Be encouraging and concrete.`;
+
+  try {
+    const resp = await callAI([{role:'user',content:prompt}], sys, 1000);
+    const fmt = resp
+      .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+      .replace(/^## (.+)$/gm,'<div style="font-family:\'Bricolage Grotesque\',sans-serif;font-weight:700;color:var(--p-l);margin:10px 0 4px;font-size:1rem">$1</div>')
+      .replace(/^### (.+)$/gm,'<div style="font-weight:700;margin:8px 0 3px">$1</div>')
+      .replace(/^- (.+)$/gm,'<div style="padding:2px 0;font-size:0.855rem">→ $1</div>')
+      .replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>');
+    out.innerHTML = '<div class="card" style="padding:18px;animation:fadeUp 0.4s ease"><div style="font-family:\'JetBrains Mono\',monospace;font-size:0.65rem;color:var(--bl);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px">' + type + '</div><div style="font-size:0.858rem;line-height:1.75">' + fmt + '</div></div>';
+  } catch(e) {
+    out.innerHTML = '<div class="out-box"><div class="out-empty"><div class="out-empty-icon">⚠️</div><div class="out-empty-txt">Mentor advice failed. Please try again.</div></div></div>';
+  }
+}
+
+// ══════════════════════════════════════════
+// 
+// ══════════════════════════════════════════
+const TK_ITEMS = [
+  {name:"Pitch Deck Outline",desc:"10-slide SIH-ready judge presentation"},
+  {name:"GitHub README",desc:"Professional README with badges and Bharat context"},
+  {name:"Demo Script",desc:"2-minute video walkthrough script"},
+  {name:"Project Description",desc:"Structured hackathon submission write-up"},
+  {name:"Elevator Pitch",desc:"30-second pitch and LinkedIn post version"},
+  {name:"Architecture Doc",desc:"Technical documentation for judges"},
+];
+
+const TK_PROMPTS = {
+  "Pitch Deck Outline":"Create a compelling 10-slide pitch deck outline for Indian hackathon judges (SIH, IIT hackathon style). For each slide, give title and 3 key bullet points. Make it persuasive, impact-focused and India-context relevant.",
+  "GitHub README":"Write a professional GitHub README with: project title, badges, India-specific description, key features, tech stack, installation steps, API integrations (mention relevant Indian APIs like API Setu, Bhashini), SDG alignment, screenshots placeholder, and contributing guidelines. Use proper markdown.",
+  "Demo Script":"Write a 2-minute hackathon demo video script structured as: Hook (15s showing India problem scale) → Problem (20s with Indian stats) → Solution Demo Walkthrough (60s) → SDG + India  (15s) → Call to Action (10s). Make it engaging for Indian hackathon judges.",
+  "Project Description":"Write a structured hackathon submission description (max 400 words) covering: Problem Statement (India-specific), Our Solution, Key Features, Technology Used, Indian Government API/Dataset Integration, SDG Alignment, and India-scale  & Scalability.",
+  "Elevator Pitch":"Write a punchy 30-second elevator pitch for an Indian audience. Then write a tweet (280 char). Then write a LinkedIn post (100 words) framed for Indian tech community. All should highlight India-specific impact.",
+  "Architecture Doc":"Write technical architecture documentation covering: System Overview, Components & their India-specific purpose, Data flow, API integrations (especially Indian govt APIs), Database schema, Security (Aadhaar-linked auth considerations), and Deployment on India-region cloud.",
+};
+
+function initToolkit() {
+  document.getElementById('tk-grid').innerHTML = TK_ITEMS.map(t =>
+    '<div class="card tk-card interactive" onclick="genToolkit(\'' + t.name.replace(/'/g,"\\'") + '\')">' +
+    
+    '<div class="tk-name">' + t.name + '</div>' +
+    '<div class="tk-desc">' + t.desc + '</div>' +
+    '</div>'
+  ).join('');
+}
+
+async function genToolkit(name) {
+  const proj = document.getElementById('tk-proj').value.trim();
+  const desc = document.getElementById('tk-desc').value.trim();
+  const tech = document.getElementById('tk-tech').value.trim();
+  if (!proj || !desc) { toast('Fill in your project details above first!', 'error'); return; }
+
+  const out = document.getElementById('tk-out');
+  out.innerHTML = '<div class="card" style="padding:28px">' + loader('Generating your ' + name + '...') + '</div>';
+  out.scrollIntoView({behavior:'smooth',block:'nearest'});
+
+  const basePrompt = 'Project: "' + proj + '"\nDescription: ' + desc + '\nTech Stack: ' + (tech||'Standard web/ML stack') + '\nContext: India hackathon submission\n\n' + (TK_PROMPTS[name] || 'Generate ' + name + ' for this Indian hackathon project.');
+
+  try {
+    const resp = await callAI([{role:'user',content:basePrompt}]);
+    const fmt = resp
+      .replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+      .replace(/^# (.+)$/gm,'<div style="font-family:\'Bricolage Grotesque\',sans-serif;font-weight:800;font-size:1.25rem;color:var(--p-l);margin:12px 0 5px">$1</div>')
+      .replace(/^## (.+)$/gm,'<div style="font-family:\'Bricolage Grotesque\',sans-serif;font-weight:700;color:var(--bl);margin:10px 0 4px;font-size:0.95rem">$1</div>')
+      .replace(/^### (.+)$/gm,'<div style="font-weight:700;margin:7px 0 2px">$1</div>')
+      .replace(/^- (.+)$/gm,'<div style="padding:2px 0;font-size:0.858rem">→ $1</div>')
+      .replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>');
+
+    out.innerHTML =
+      '<div class="card" style="padding:18px;animation:fadeUp 0.4s ease">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;padding-bottom:11px;border-bottom:1px solid var(--bd)">' +
+      '<div style="font-family:\'JetBrains Mono\',monospace;font-size:0.65rem;color:var(--bl);text-transform:uppercase;letter-spacing:0.1em">' + name + '</div>' +
+      '<button class="btn btn-g btn-sm" onclick="copyTK()">Copy</button></div>' +
+      '<div id="tk-content" style="font-size:0.858rem;line-height:1.78">' + fmt + '</div></div>';
+  } catch(e) {
+    out.innerHTML = '<div class="out-box"><div class="out-empty"><div class="out-empty-icon">⚠️</div><div class="out-empty-txt">Generation failed. Please try again.</div></div></div>';
+  }
+}
+
+function copyTK() {
+  const el = document.getElementById('tk-content');
+  if (el) { navigator.clipboard.writeText(el.innerText).then(() => toast('Copied to clipboard!','copy')); }
+}
+
+// ══════════════════════════════════════════
+// COUNTER ANIMATION
+// ══════════════════════════════════════════
+function animateCounter(el, target, suffix) {
+  let start = 0;
+  const duration = 1400;
+  const step = timestamp => {
+    if (!start) start = timestamp;
+    const progress = Math.min((timestamp - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(ease * target) + (suffix || '');
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+function runCounters() {
+  document.querySelectorAll('.stat-v').forEach(el => {
+    const txt = el.textContent.trim();
+    if (txt === '17') animateCounter(el, 17, '');
+    else if (txt.startsWith('40')) { el.textContent = '0'; animateCounter(el, 40, '+'); }
+  });
+}
+
+// ══════════════════════════════════════════
+// SCROLL REVEAL
+// ══════════════════════════════════════════
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+function applyReveal() {
+  document.querySelectorAll('.card:not([data-revealed])').forEach((el, i) => {
+    el.setAttribute('data-revealed', '1');
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(18px)';
+    el.style.transition = 'opacity 0.5s ease ' + (i * 0.06) + 's, transform 0.5s cubic-bezier(0.4,0,0.2,1) ' + (i * 0.06) + 's';
+    revealObserver.observe(el);
+  });
+}
+
+// ══════════════════════════════════════════
+// WRAP go() TO ADD REVEAL + COUNTERS
+// ══════════════════════════════════════════
+const _goOriginal = go;
+go = function(page) {
+  _goOriginal(page);
+  setTimeout(applyReveal, 60);
+  if (page === 'home') setTimeout(runCounters, 300);
+};
+
+// ══════════════════════════════════════════
+// PARTICLES
+// ══════════════════════════════════════════
+function initParticles() {
+  const wrap = document.getElementById('particles');
+  if (!wrap) return;
+  const colors = ['rgba(0,200,120,0.35)', 'rgba(14,165,233,0.25)', 'rgba(244,114,182,0.2)', 'rgba(52,236,160,0.3)'];
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 1;
+    p.style.cssText = [
+      'width:' + size + 'px', 'height:' + size + 'px',
+      'left:' + Math.random() * 100 + '%',
+      'top:' + Math.random() * 100 + '%',
+      'background:' + colors[Math.floor(Math.random() * colors.length)],
+      'animation-duration:' + (Math.random() * 18 + 10) + 's',
+      'animation-delay:' + Math.random() * 12 + 's',
+    ].join(';');
+    wrap.appendChild(p);
+  }
+}
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  initHome();
+  initDash();
+  initAdvisor();
+  initHacks();
+  initSDG();
+  initToolkit();
+  initParticles();
+  setTimeout(runCounters, 600);
+  setTimeout(applyReveal, 100);
+});
+</script>
+</body>
+</html>

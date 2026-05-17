@@ -1,0 +1,304 @@
+{
+  "sdgs": [
+    {
+      "id": 1,
+      "label": "SDG 1",
+      "name": "No Poverty",
+      "description": "End poverty in all its forms everywhere",
+      "keywords": [
+        "poverty", "poor", "income", "welfare", "financial inclusion", "unemployment",
+        "livelihood", "subsistence", "destitute", "deprivation", "below poverty line",
+        "BPL", "MNREGA", "PM Jan Dhan", "social protection", "economic inequality",
+        "rural poor", "minimum wage", "basic needs", "food security", "shelter",
+        "jan dhan", "pradhan mantri", "beneficiary", "ration card", "antyodaya"
+      ],
+      "india_context": [
+        "PM Jan Dhan Yojana", "MNREGA", "PM Kisan", "Antyodaya Anna Yojana",
+        "Pradhan Mantri Awas Yojana", "BPL families", "Aadhaar-linked benefits"
+      ],
+      "domain": "social"
+    },
+    {
+      "id": 2,
+      "label": "SDG 2",
+      "name": "Zero Hunger",
+      "description": "End hunger, achieve food security and improved nutrition",
+      "keywords": [
+        "hunger", "food", "agriculture", "farming", "crop", "nutrition", "malnutrition",
+        "farmer", "mandi", "harvest", "yield", "soil", "irrigation", "fertilizer",
+        "pesticide", "agri", "grain", "wheat", "rice", "pulses", "vegetable",
+        "kisan", "agritech", "precision farming", "food security", "cold storage",
+        "supply chain", "market price", "commodity", "drought", "flood", "weather"
+      ],
+      "india_context": [
+        "PM Kisan Samman Nidhi", "National Food Security Act", "PDS",
+        "e-NAM", "APMC", "Fasal Bima Yojana", "Soil Health Card", "ICAR"
+      ],
+      "domain": "agriculture"
+    },
+    {
+      "id": 3,
+      "label": "SDG 3",
+      "name": "Good Health and Well-being",
+      "description": "Ensure healthy lives and promote well-being for all",
+      "keywords": [
+        "health", "hospital", "doctor", "patient", "medicine", "disease", "diagnosis",
+        "telemedicine", "healthcare", "clinic", "mental health", "wellness", "epidemic",
+        "vaccination", "immunization", "maternal", "infant mortality", "rural health",
+        "ASHA worker", "ANM", "primary health center", "PHC", "ambulance", "emergency",
+        "medical", "prescription", "drug", "pharmacy", "cancer", "diabetes",
+        "hypertension", "tuberculosis", "malaria", "COVID", "pandemic", "epidemic"
+      ],
+      "india_context": [
+        "Ayushman Bharat", "PM Jan Arogya Yojana", "National Health Mission",
+        "ASHA workers", "Janani Suraksha Yojana", "eSanjeevani", "Co-WIN"
+      ],
+      "domain": "healthcare"
+    },
+    {
+      "id": 4,
+      "label": "SDG 4",
+      "name": "Quality Education",
+      "description": "Ensure inclusive and equitable quality education",
+      "keywords": [
+        "education", "school", "student", "learning", "literacy", "teacher",
+        "curriculum", "classroom", "online learning", "edtech", "dropout", "enrollment",
+        "skill", "training", "vocational", "higher education", "university", "college",
+        "NEP", "digital learning", "e-learning", "scholarship", "coaching", "exam",
+        "UPSC", "JEE", "NEET", "board exam", "government school", "mid-day meal",
+        "regional language", "vernacular", "reading", "writing", "numeracy"
+      ],
+      "india_context": [
+        "National Education Policy 2020", "DIKSHA", "PM eVIDYA", "Samagra Shiksha",
+        "Mid-Day Meal Scheme", "Beti Bachao Beti Padhao", "Kasturba Gandhi Schools"
+      ],
+      "domain": "education"
+    },
+    {
+      "id": 5,
+      "label": "SDG 5",
+      "name": "Gender Equality",
+      "description": "Achieve gender equality and empower all women and girls",
+      "keywords": [
+        "gender", "women", "girl", "female", "empowerment", "violence", "harassment",
+        "safety", "domestic violence", "sex ratio", "women entrepreneur", "self help group",
+        "SHG", "maternity", "menstruation", "hygiene", "women workforce", "gender gap",
+        "equal pay", "trafficking", "child marriage", "dowry", "patriarchy", "feminism"
+      ],
+      "india_context": [
+        "Beti Bachao Beti Padhao", "PM Matru Vandana Yojana", "Mahila Shakti",
+        "One Stop Centre", "Nirbhaya Fund", "SHG Shakti"
+      ],
+      "domain": "social"
+    },
+    {
+      "id": 6,
+      "label": "SDG 6",
+      "name": "Clean Water and Sanitation",
+      "description": "Ensure availability and sustainable management of water",
+      "keywords": [
+        "water", "sanitation", "toilet", "hygiene", "sewage", "groundwater", "borewell",
+        "pipeline", "drinking water", "water quality", "contamination", "arsenic",
+        "fluoride", "wastewater", "treatment plant", "rainwater harvesting", "dam",
+        "reservoir", "river", "lake", "ocean", "flood", "drought", "ODF",
+        "open defecation", "hand washing", "WASH", "rural water supply"
+      ],
+      "india_context": [
+        "Jal Jeevan Mission", "Swachh Bharat Mission", "National Water Mission",
+        "Har Ghar Jal", "AMRUT", "Namami Gange"
+      ],
+      "domain": "environment"
+    },
+    {
+      "id": 7,
+      "label": "SDG 7",
+      "name": "Affordable and Clean Energy",
+      "description": "Ensure access to affordable, reliable, sustainable energy",
+      "keywords": [
+        "energy", "solar", "wind", "renewable", "electricity", "power", "grid",
+        "microgrid", "battery", "storage", "biofuel", "biomass", "hydropower",
+        "clean energy", "green energy", "carbon neutral", "fossil fuel", "kerosene",
+        "LED", "smart meter", "energy efficiency", "rural electrification", "Saubhagya"
+      ],
+      "india_context": [
+        "PM Kusum Yojana", "Saubhagya Scheme", "National Solar Mission",
+        "Smart Meters", "PM UJJWALA Yojana", "MNRE"
+      ],
+      "domain": "energy"
+    },
+    {
+      "id": 8,
+      "label": "SDG 8",
+      "name": "Decent Work and Economic Growth",
+      "description": "Promote sustained, inclusive and sustainable economic growth",
+      "keywords": [
+        "employment", "job", "work", "economy", "entrepreneurship", "startup",
+        "MSME", "small business", "gig economy", "labor", "skill development",
+        "vocational training", "fintech", "UPI", "payment", "loan", "credit",
+        "microfinance", "digital economy", "GDP", "manufacturing", "Make in India",
+        "industry", "export", "trade", "commerce", "worker", "employee", "salary"
+      ],
+      "india_context": [
+        "Startup India", "Make in India", "PM Mudra Yojana", "Stand Up India",
+        "PM Rozgar Yojana", "Skill India Mission", "PMKVY"
+      ],
+      "domain": "economy"
+    },
+    {
+      "id": 9,
+      "label": "SDG 9",
+      "name": "Industry, Innovation and Infrastructure",
+      "description": "Build resilient infrastructure, promote inclusive industrialization",
+      "keywords": [
+        "infrastructure", "innovation", "technology", "internet", "broadband", "5G",
+        "road", "bridge", "rail", "transport", "logistics", "supply chain", "port",
+        "airport", "connectivity", "digital infrastructure", "IoT", "smart city",
+        "industrial", "manufacturing", "robotics", "automation", "AI", "machine learning",
+        "blockchain", "research", "development", "patent", "startup ecosystem"
+      ],
+      "india_context": [
+        "Digital India", "BharatNet", "Smart Cities Mission", "PM Gati Shakti",
+        "National Infrastructure Pipeline", "PLI Scheme"
+      ],
+      "domain": "technology"
+    },
+    {
+      "id": 10,
+      "label": "SDG 10",
+      "name": "Reduced Inequalities",
+      "description": "Reduce inequality within and among countries",
+      "keywords": [
+        "inequality", "inclusion", "disability", "marginalized", "tribal", "SC", "ST",
+        "OBC", "Dalit", "Adivasi", "caste", "discrimination", "affirmative action",
+        "reservation", "migrant", "refugee", "income gap", "wealth distribution",
+        "urban rural divide", "digital divide", "accessible", "barrier", "social equity"
+      ],
+      "india_context": [
+        "SC/ST welfare schemes", "Tribal welfare", "PESA Act", "Van Dhan Yojana",
+        "Deendayal Antyodaya Yojana", "PM Vaya Vandana Yojana"
+      ],
+      "domain": "social"
+    },
+    {
+      "id": 11,
+      "label": "SDG 11",
+      "name": "Sustainable Cities and Communities",
+      "description": "Make cities inclusive, safe, resilient and sustainable",
+      "keywords": [
+        "smart city", "urban", "city", "municipality", "slum", "housing", "traffic",
+        "public transport", "bus", "metro", "waste management", "garbage", "pollution",
+        "air quality", "noise", "parking", "pedestrian", "cycling", "green space",
+        "disaster management", "flood management", "urban planning", "zoning",
+        "building", "construction", "civic", "citizen service", "e-governance"
+      ],
+      "india_context": [
+        "Smart Cities Mission", "AMRUT", "PM Awas Yojana Urban", "HRIDAY",
+        "Swachh Survekshan", "Urban Local Bodies"
+      ],
+      "domain": "urban"
+    },
+    {
+      "id": 12,
+      "label": "SDG 12",
+      "name": "Responsible Consumption and Production",
+      "description": "Ensure sustainable consumption and production patterns",
+      "keywords": [
+        "waste", "recycle", "reuse", "circular economy", "sustainable", "consumption",
+        "production", "plastic", "packaging", "food waste", "e-waste", "electronic waste",
+        "supply chain", "green procurement", "eco-friendly", "biodegradable",
+        "sustainable agriculture", "organic", "chemical", "toxic", "hazardous"
+      ],
+      "india_context": [
+        "Swachh Bharat Mission", "National Action Plan on Climate Change",
+        "Extended Producer Responsibility", "Plastic Waste Management Rules"
+      ],
+      "domain": "environment"
+    },
+    {
+      "id": 13,
+      "label": "SDG 13",
+      "name": "Climate Action",
+      "description": "Take urgent action to combat climate change and its impacts",
+      "keywords": [
+        "climate", "climate change", "global warming", "carbon", "emission", "greenhouse",
+        "CO2", "temperature", "sea level", "glacier", "deforestation", "reforestation",
+        "afforestation", "carbon footprint", "net zero", "Paris agreement", "IPCC",
+        "adaptation", "mitigation", "drought", "flood", "cyclone", "extreme weather",
+        "environmental impact", "sustainability", "green", "decarbonization"
+      ],
+      "india_context": [
+        "National Action Plan on Climate Change", "State Action Plans",
+        "LiFE Mission", "Green India Mission", "NAPCC"
+      ],
+      "domain": "environment"
+    },
+    {
+      "id": 14,
+      "label": "SDG 14",
+      "name": "Life Below Water",
+      "description": "Conserve and sustainably use oceans, seas and marine resources",
+      "keywords": [
+        "ocean", "sea", "marine", "fish", "fishing", "fisherman", "coastal", "coral reef",
+        "marine pollution", "plastic ocean", "overfishing", "aquaculture", "blue economy",
+        "mangrove", "seaweed", "tidal", "maritime", "port", "beach", "submarine"
+      ],
+      "india_context": [
+        "Blue Economy Policy", "PMMSY", "Sagarmala Project", "INCOIS",
+        "National Fisheries Development Board", "Coastal Regulation Zone"
+      ],
+      "domain": "environment"
+    },
+    {
+      "id": 15,
+      "label": "SDG 15",
+      "name": "Life on Land",
+      "description": "Protect, restore and promote sustainable use of terrestrial ecosystems",
+      "keywords": [
+        "forest", "biodiversity", "wildlife", "ecosystem", "land", "soil", "erosion",
+        "desertification", "poaching", "endangered species", "conservation", "national park",
+        "sanctuary", "deforestation", "tree plantation", "green cover", "wetland",
+        "tiger", "elephant", "leopard", "bird", "flora", "fauna", "habitat"
+      ],
+      "india_context": [
+        "Project Tiger", "Project Elephant", "Van Mahotsav", "National Biodiversity Authority",
+        "Green India Mission", "Compensatory Afforestation Fund"
+      ],
+      "domain": "environment"
+    },
+    {
+      "id": 16,
+      "label": "SDG 16",
+      "name": "Peace, Justice and Strong Institutions",
+      "description": "Promote peaceful and inclusive societies, access to justice",
+      "keywords": [
+        "justice", "law", "legal", "court", "judiciary", "governance", "corruption",
+        "transparency", "accountability", "RTI", "e-governance", "digital governance",
+        "police", "crime", "fraud", "cybercrime", "identity", "authentication",
+        "Aadhaar", "election", "voting", "democracy", "institution", "policy",
+        "regulation", "compliance", "public service", "citizen", "grievance"
+      ],
+      "india_context": [
+        "Digital India", "e-Courts", "UMANG", "Aadhaar", "DigiLocker",
+        "CPGRAMS", "National e-Governance Plan"
+      ],
+      "domain": "governance"
+    },
+    {
+      "id": 17,
+      "label": "SDG 17",
+      "name": "Partnerships for the Goals",
+      "description": "Strengthen means of implementation and revitalize global partnerships",
+      "keywords": [
+        "partnership", "collaboration", "international", "global", "funding", "grant",
+        "NGO", "CSR", "public private", "PPP", "open data", "open source",
+        "technology transfer", "capacity building", "data sharing", "API",
+        "interoperability", "standard", "protocol", "multilateral"
+      ],
+      "india_context": [
+        "India-UN cooperation", "UNDP India", "GIZ India", "World Bank projects",
+        "API Setu", "Open Government Data Platform"
+      ],
+      "domain": "governance"
+    }
+  ]
+}

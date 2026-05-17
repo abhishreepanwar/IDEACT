@@ -1,0 +1,9 @@
+{
+  "hamming_loss": 0.0,
+  "f1_macro": 0.9412,
+  "f1_weighted": 1.0,
+  "train_samples": 433,
+  "test_samples": 77,
+  "n_features": 884,
+  "n_sdg_labels": 17
+}
