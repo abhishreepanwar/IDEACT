@@ -4,3 +4,9 @@ __pycache__/
 .env
 .vscode/
 node_modules/
+# Trained artefacts (~160 KB total) are committed so a clone runs without retraining.
+# Delete these lines if you would rather not ship model binaries.
+!model/model.pkl
+!model/vectorizer.pkl
+!model/label_binarizer.pkl
+!model/metrics.json
