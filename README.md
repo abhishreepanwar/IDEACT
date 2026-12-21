@@ -6,6 +6,8 @@ Built for the India SDG hackathon context: the classifier is trained on India-fo
 
 **Stack:** FastAPI + scikit-learn backend, React (Vite) frontend.
 
+**Build note.** The FastAPI service, its routes, the SDG model and the dataset are the existing backend. The React frontend in `frontend/` was built in December 2026 against that API, replacing an earlier single-file HTML page that is kept in the git history.
+
 ## How it works
 
 1. **Preprocess** the problem statement (lowercase, stopwords, lemmatisation with NLTK).
